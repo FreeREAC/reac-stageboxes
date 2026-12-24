@@ -1,6 +1,6 @@
 # Building reac-stageboxes
 
-Target: Fedora 44 and Debian trixie, PipeWire 1.4, GTK 4.10+, libadwaita 1.4+. The only runtime
+Target: Fedora 45 and Debian trixie, PipeWire 1.4, GTK 4.10+, libadwaita 1.4+. The only runtime
 dependency beyond the toolkit is `reac-pw`, which publishes the nodes this reads.
 
 ## From source
@@ -27,7 +27,7 @@ it on the packages of each change there, before the change is merged.
 ## The packages
 
 `packaging/reac-stageboxes.spec` and `debian/` build the RPM and the DEB. Both are built by the shared
-release workflows of [FreeMixer/.github](https://github.com/FreeMixer/.github), never from a desk; to try
+release workflows of [Open-Mixer/.github](https://github.com/Open-Mixer/.github), never from a desk; to try
 the RPM build by hand:
 
 ```
@@ -38,12 +38,12 @@ rpmbuild -bb packaging/reac-stageboxes.spec
 
 ## Releasing
 
-`.github/workflows/ci.yml` runs `meson test` on Fedora 44 and Debian trixie for every push to `main` and
+`.github/workflows/ci.yml` runs `meson test` on Fedora 45 and Debian trixie for every push to `main` and
 every pull request. `.github/workflows/release.yml` calls the shared build-rpm and build-deb workflows:
 
 - On a pull request or a manual run it builds and lints the RPMs and DEBs and publishes nothing.
 - A tag `v<version>` builds them on x86_64/amd64 and aarch64/arm64, signs them with the organisation's
-  packages key, publishes them into the FreeMixer channel and attaches the RPMs to the GitHub release.
+  packages key, publishes them into the FreeREAC channel and attaches the RPMs to the GitHub release.
 
 The version is one number: `meson.build`, the spec's `Version:`, the top of `debian/changelog` and the newest
 `<release>` in the AppStream file must agree, and `meson test` fails when they do not. The tag is `v` and that
