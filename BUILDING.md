@@ -21,6 +21,9 @@ driven offline. The i18n test that runs the binary under `LANGUAGE=ca` needs the
 itself skipped rather than passing. The suite also checks that the README carries
 no build command: build steps belong here.
 
+`tests/on-installed-libreac.sh` does the same for CI, on the libreac that is installed. The CI of libreac runs
+it on the packages of each change there, before the change is merged.
+
 ## The packages
 
 `packaging/reac-stageboxes.spec` and `debian/` build the RPM and the DEB. Both are built by the shared
