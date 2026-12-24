@@ -39,26 +39,26 @@ Sensitivity is shown in **dBu**, the unit the protocol carries:
 way from gain — the hottest setting is the most negative number — and it is not
 the same number a mixing desk shows for the same preamp.
 
-Runs on Fedora 44 and Debian trixie (and Raspberry Pi OS based on it) with PipeWire 1.4, GTK 4.10+ and
+Runs on Fedora 45 and Debian trixie (and Raspberry Pi OS based on it) with PipeWire 1.4, GTK 4.10+ and
 libadwaita 1.4+.
 
 ## Install
 
-reac-stageboxes is published, signed, in the FreeMixer package channel, for Fedora 44 (x86_64, aarch64)
+reac-stageboxes is published, signed, in the FreeREAC package channel, for Fedora 45 (x86_64, aarch64)
 and Debian trixie (amd64, arm64). It needs `reac-pw`, which publishes the nodes it reads, and the package
 pulls it in from the same channel.
 
 Fedora:
 
 ```
-sudo dnf install https://www.openmixer.org/rpm/openmixer-release.noarch.rpm
+sudo dnf install https://freereac.github.io/rpm/freereac-release.noarch.rpm
 sudo dnf install reac-stageboxes
 ```
 
 Debian and Raspberry Pi OS:
 
 ```
-curl -fsSLO https://www.openmixer.org/deb/openmixer-release.deb && sudo apt install ./openmixer-release.deb
+curl -fsSLO https://freereac.github.io/deb/freereac-release.deb && sudo apt install ./freereac-release.deb
 sudo apt update
 sudo apt install reac-stageboxes
 ```
